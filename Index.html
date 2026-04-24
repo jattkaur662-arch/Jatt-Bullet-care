@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jatt Bullet Care - Premium Royal Enfield Care</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  color: white;
+  overflow-x: hidden;
+}
+
+header {
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(255,215,0,0.3);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  background: linear-gradient(45deg, gold, #ffd700, #ffed4e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1558618047-3c8c76bbb17b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 2rem;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, #ffd700, white);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(45deg, gold, #ffd700);
+  color: black;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+}
+
+.cta-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(255,215,0,0.6);
+}
+
+.products {
+  padding: 100px 2rem 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 4rem;
+  background: linear-gradient(45deg, gold, white);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: rgba(17,17,17,0.9);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+  transition: 0.6s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-15px);
+  border-color: gold;
+  box-shadow: 0 25px 50px rgba(255,215,0,0.3);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: gold;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 1.5rem;
+}
+
+.order-btn {
+  background: linear-gradient(45deg, gold, #ffd700);
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  color: black;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.order-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+}
+
+.about {
+  padding: 80px 2rem;
+  background: rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: gold;
+}
+
+.about p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  line-height: 1.8;
+}
+
+.contact {
+  background: rgba(255,215,0,0.1);
+  padding: 80px 2rem;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: gold;
+}
+
+footer {
+  background: #000;
+  padding: 2rem;
+  text-align: center;
+  border-top: 2px solid gold;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+</style>
+
+<script>
+function order(product, price) {
+  let phone = "91XXXXXXXXXX"; // Replace with your actual WhatsApp number
+  let msg = `🔥 Jatt Bullet Care Order 🔥%0A%0A📦 Product: ${product}%0A💰 Price: ₹${price}%0A%0A⚡ Make my Bullet SHINE! 🖤`;
+  let url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+// Smooth scrolling for CTA button
+document.querySelector('.cta-btn').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.querySelector('.products').scrollIntoView({
+    behavior: 'smooth'
+  });
+});
+
+// Add scroll animations
+window.addEventListener('scroll', () => {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    const cardTop = card.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+    
+    if (cardTop < windowHeight - 100) {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }
+  });
+});
+</script>
+
+</head>
+
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">🔥 Jatt Bullet Care</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Make Your Bullet Shine Like a Beast 🖤</h1>
+    <p>Premium Polish | Chain Lube | Microfiber | Royal Enfield Care Products</p>
+    <a href="#products" class="cta-btn">🚀 Shop Now</a>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <h2 class="section-title">Our Premium Products</h2>
+  <div class="products-grid">
+    
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bike Polish">
+      <h3>🏍️ Bullet Polish Pro</h3>
+      <div class="price">₹499</div>
+      <button class="order-btn" onclick="order('Bullet Polish Pro', 499)">Order Now 🔥</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1581236001062-4e7e4f6e82ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chain Lube">
+      <h3>⛓️ Chain Lube Supreme</h3>
+      <div class="price">₹399</div>
+      <button class="order-btn" onclick="order('Chain Lube Supreme', 399)">Order Now 🔥</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1586776978256-1e9a4a179c5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Microfiber Cloth">
+      <h3>🧽 Microfiber Pro Pack</h3>
+      <div class="price">₹199</div>
+      <button class="order-btn" onclick="order('Microfiber Pro Pack', 199)">Order Now 🔥</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="about">
+  <h2>Why Choose Jatt Bullet Care?</h2>
+  <p>
+    We know what your Royal Enfield deserves. Our premium products are specially formulated for Bullet bikes to give that showroom shine and unbeatable performance. 
+    From chrome polish to chain lube, everything you need to keep your beast roaring! 🖤
+  </p>
+</section>
+
+<section class="contact">
+  <h2>Ready to Make Your Bullet Shine?</h2>
+  <p>Order now via WhatsApp and get your products delivered fast! 🚚</p>
+</section>
+
+<footer>
+  <p>© 2026 Jatt Bullet Care | All Rights Reserved | Made with ❤️ for Bullet Lovers</p>
+</footer>
+
+</body>
+</html>
